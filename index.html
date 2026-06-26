@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte: Confronto Ecológico Total</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="hud">
+        <div class="stat" style="color: #4caf50;">Fase: <span id="level-val">1</span>/10</div>
+        <div class="stat" style="color: #ffd700;">PIB: $<span id="pib-val">25</span>B</div>
+        <div class="stat" style="color: #00e676;">Integridade: <span id="sust-val">100</span>%</div>
+        <div class="stat" style="color: #ff5252;">Degradação: <span id="deg-val">0</span>%</div>
+        <div class="stat" style="color: #29b6f6;">Objetivo: <span id="tech-val">0</span>/4</div>
+    </div>
+
+    <div id="game-container">
+        <div id="player-life-container" class="game-bar-overlay">
+            <div style="text-align: center; font-size: 11px; font-weight: bold; color: #00e676; margin-bottom: 2px;">SUSTENTABILIDADE DO TRATOR (VIDA)</div>
+            <div id="player-life-bar"></div>
+        </div>
+
+        <div id="boss-bar-container" class="game-bar-overlay">
+            <div id="boss-title-text" style="text-align: center; font-size: 11px; font-weight: bold; color: #ff1744; margin-bottom: 2px;">CHEFE DA FASE</div>
+            <div id="boss-bar"></div>
+        </div>
+
+        <canvas id="gameCanvas" width="850" height="520"></canvas>
+
+        <div id="menu-modal" class="modal">
+            <h2 id="menu-title">Agro Forte, Futuro Sustentável</h2>
+            <p id="menu-text">Carregando...</p>
+            
+            <button id="start-btn" onclick="iniciarNivel()">Jogar</button>
+            
+            <hr style="border-color: #2d2d35; margin: 15px 0;">
+            <h3>🚜 Oficina de Tratores (Skins)</h3>
+            <div class="skin-container">
+                <div class="skin-card" id="skin-0">
+                    <p><b>Modelo Base</b><br>Cor: Vermelho</p>
+                    <button class="skin-btn" onclick="selecionarSkin(0)">Usar</button>
+                </div>
+                <div class="skin-card" id="skin-1">
+                    <p><b>Eco-Híbrido</b><br>Custo: $50B</p>
+                    <button class="skin-btn" id="btn-skin-1" onclick="comprarSkin(1, 50)">Comprar</button>
+                </div>
+                <div class="skin-card" id="skin-2">
+                    <p><b>Bio-Quantum</b><br>Custo: $90B</p>
+                    <button class="skin-btn" id="btn-skin-2" onclick="comprarSkin(2, 90)">Comprar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lose-modal" class="modal hidden">
+            <h2 style="color: #ff5252;">Fim de Linha!</h2>
+            <p id="lose-reason">O ecossistema foi sobrecarregado antes da aplicação tecnológica.</p>
+            <button onclick="reiniciarJogoTodo()">Tentar Novamente</button>
+        </div>
+    </div>
+
+    <div id="controls-instructions">
+        <strong>Comandos:</strong> Mova-se com <b>Setas</b> ou <b>WASD</b>.<br>
+        <span style="color: #00e5ff;">Nas fases normais de coleta: Busque os 4 módulos ecológicos espalhados.</span><br>
+        <span style="color: #ff1744; font-weight: bold;">Nas Fases de Chefe (4, 7 e 10): Pressione ENTER para disparar bioinsumos contra as ameaças mecânicas!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
